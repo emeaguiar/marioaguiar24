@@ -1,8 +1,11 @@
-import { v7 as uuidV7 } from 'uuid';
-
-const id = uuidV7();
+/**
+ * External dependencies
+ */
+import { useId } from 'react';
 
 export default function MobileIcon() {
+  const id = useId();
+
   return (
     <svg xmlns='http://www.w3.org/2000/svg' width='69' height='138' fill='none'>
       <rect

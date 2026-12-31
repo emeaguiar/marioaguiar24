@@ -1,13 +1,14 @@
 /**
  * External dependencies
  */
-import { v7 as uuidV7 } from 'uuid';
-
-const idA = uuidV7();
-const idB = uuidV7();
-const idC = uuidV7();
+import { useId } from 'react';
 
 export default function PerformanceIcon() {
+  const id = useId();
+  const idA = `${id}-a`;
+  const idB = `${id}-b`;
+  const idC = `${id}-c`;
+
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
