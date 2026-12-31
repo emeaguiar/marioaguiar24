@@ -60,3 +60,17 @@ import { getPosts } from '@/lib/posts';
   - `/pages/sitemap.xml.ts` — XML sitemap
   - `/pages/rss.xml.ts` — locale-aware RSS feeds (`/rss.xml` for `es`, `/en/rss.xml` for `en`) via `lib/rss.ts`
   - External config: Cloudinary (`next.config.js`), Disqus (`NEXT_PUBLIC_DISQUS_*`), Google Analytics (`NEXT_PUBLIC_ANALYTICS_ID`), and legacy WordPress redirects (`redirects.js`).
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues (`emeaguiar/marioaguiar24`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Uses the five default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
