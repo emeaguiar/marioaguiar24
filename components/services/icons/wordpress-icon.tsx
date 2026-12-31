@@ -1,11 +1,11 @@
 /**
  * External dependencies
  */
-import { v7 as uuidV7 } from 'uuid';
-
-const id = uuidV7();
+import { useId } from 'react';
 
 export default function WordPressIcon() {
+  const id = useId();
+
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
