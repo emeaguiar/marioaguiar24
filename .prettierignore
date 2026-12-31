@@ -48,3 +48,4 @@ node_modules/
 
 *.mdx
 .plans/
+pnpm-lock.yaml
