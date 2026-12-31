@@ -46,6 +46,9 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 
+# Agent plans
+.plans/
+
 # Claude
 .claude/settings.local.json
 .claude/worktrees/

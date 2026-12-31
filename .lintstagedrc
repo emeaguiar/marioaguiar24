@@ -1,3 +1,4 @@
 {
-  "**/*.{md,mdx}": "node ./lib/hooks/frontmatter.mjs"
+  "lib/_posts/**/*.{md,mdx}": "node ./lib/hooks/frontmatter.mjs",
+  "*.{js,jsx,ts,tsx,mjs,cjs}": "eslint --fix"
 }
