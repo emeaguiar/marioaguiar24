@@ -1,10 +1,10 @@
 # Mario Aguiar — Personal Portfolio & Blog
 
-A bilingual (Spanish/English) personal portfolio and blog built with Next.js 14.
+A bilingual (Spanish/English) personal portfolio and blog built with Next.js 15.
 
 ## Tech Stack
 
-- **Next.js 14** (Pages Router) · TypeScript · Tailwind CSS
+- **Next.js 15** (Pages Router) · TypeScript · Tailwind CSS
 - **next-translate** — i18n (Spanish default, English alternative)
 - **mdx-bundler** + **gray-matter** — MDX blog posts with YAML frontmatter
 - **next-themes** — dark mode
@@ -25,9 +25,10 @@ pnpm install
 
 Copy `.env.example` to `.env` (or create `.env`) and fill in the required values (see [Environment Variables](#environment-variables)).
 
-**3. Start the development server**
+**3. Compile blog posts and start the development server**
 
 ```bash
+pnpm build:posts
 pnpm dev
 ```
 
@@ -35,15 +36,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Commands
 
-| Command           | Description                                |
-| ----------------- | ------------------------------------------ |
-| `pnpm dev`        | Start development server at localhost:3000 |
-| `pnpm build`      | Production build                           |
-| `pnpm start`      | Run production server                      |
-| `pnpm lint`       | Run ESLint                                 |
-| `pnpm format`     | Check Prettier formatting                  |
-| `pnpm format:fix` | Fix Prettier formatting                    |
-| `pnpm test`       | Run all Playwright E2E tests               |
+| Command            | Description                                            |
+| ------------------ | ------------------------------------------------------ |
+| `pnpm dev`         | Start development server at localhost:3000             |
+| `pnpm build:posts` | Pre-compile published MDX posts into `.compiled-posts` |
+| `pnpm build`       | Compile blog posts and run production build            |
+| `pnpm start`       | Run production server                                  |
+| `pnpm lint`        | Run ESLint                                             |
+| `pnpm format`      | Check Prettier formatting                              |
+| `pnpm format:fix`  | Fix Prettier formatting                                |
+| `pnpm test`        | Run all Playwright E2E tests                           |
 
 Run a single test file:
 
@@ -73,10 +75,13 @@ components/
   blog/                 # Blog-specific components
   ...                   # Layout, header, footer, dark mode toggle, etc.
 lib/
-  posts.ts              # Blog post file system reading, frontmatter parsing, MDX bundling
+  posts.ts              # Blog post metadata reading and compiled post loading
+  mdx.mjs               # MDX bundling configuration (mdx-bundler + remark/rehype)
   _posts/
     es/                 # Spanish MDX blog posts
     en/                 # English MDX blog posts
+scripts/
+  build-posts.mjs       # Pre-compiles published MDX posts into .compiled-posts/
 locales/
   es/                   # Spanish UI translation strings
   en/                   # English UI translation strings

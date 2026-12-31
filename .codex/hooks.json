@@ -1,0 +1,18 @@
+{
+  "description": "Block destructive git commands and git push.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/block-dangerous-git.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Checking git guardrails"
+          }
+        ]
+      }
+    ]
+  }
+}

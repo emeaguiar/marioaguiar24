@@ -47,3 +47,5 @@ node_modules/
 /playwright/.cache/
 
 *.mdx
+.plans/
+pnpm-lock.yaml
