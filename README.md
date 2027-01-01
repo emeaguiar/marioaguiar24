@@ -55,12 +55,17 @@ pnpm test tests/<file>.spec.ts
 
 ## Environment Variables
 
-| Variable                       | Purpose                            |
-| ------------------------------ | ---------------------------------- |
-| `MAILGUN_API_KEY`              | Mailgun API key for contact form   |
-| `MAILGUN_DOMAIN`               | Mailgun domain                     |
-| `NEXT_PUBLIC_DISQUS_SHORTNAME` | Disqus shortname for blog comments |
-| `NEXT_PUBLIC_ANALYTICS_ID`     | Google Analytics measurement ID    |
+| Variable                       | Stage            | Purpose                                                                      |
+| ------------------------------ | ---------------- | ---------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`         | Build & runtime  | Canonical site URL without a trailing slash (e.g. `https://marioaguiar.dev`) |
+| `NEXT_PUBLIC_DISQUS_SHORTNAME` | Build (client)   | Disqus shortname for blog comments                                           |
+| `NEXT_PUBLIC_ANALYTICS_ID`     | Build (client)   | Google Analytics 4 measurement ID                                            |
+| `MAILGUN_API_KEY`              | Runtime (server) | Mailgun API key for `/api/contact`                                           |
+| `MAILGUN_DOMAIN`               | Runtime (server) | Mailgun sending domain for `/api/contact`                                    |
+| `CONTACT_FORM_FROM_EMAIL`      | Runtime (server) | Sender email address for `/api/contact`                                      |
+| `CONTACT_FORM_TO_EMAIL`        | Runtime (server) | Recipient email address for `/api/contact`                                   |
+
+> **Note:** Changes to `NEXT_PUBLIC_*` variables require rebuilding (`pnpm build`) so Next.js re-inlines them into the client bundle.
 
 ## Project Structure
 

@@ -1,30 +1,51 @@
 /**
- * Next.js Dependencies
+ * External dependencies
  */
-import { ImageResponse } from 'next/og';
-import { NextApiRequest } from 'next';
+import fs from 'fs';
+import path from 'path';
 
 /**
- * Internal dependencies
+ * Next dependencies
  */
-import { SITE_URL } from '@/lib/data';
+import type { NextApiRequest, NextApiResponse } from 'next';
+import { ImageResponse } from 'next/og';
 
-export const config = {
-  runtime: 'edge',
-};
+const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
-async function handler(req: NextApiRequest): Promise<ImageResponse> {
-  const { searchParams } = new URL(req.url || '');
-  const title = searchParams.get('title');
+let cachedAssets: {
+  longCangRegular: Buffer;
+  ralewayBlack: Buffer;
+  avatarSrc: string;
+} | null = null;
 
-  const longCangRegular = await fetch(
-    new URL('./fonts/LongCang-Regular.ttf', SITE_URL)
-  ).then((res) => res.arrayBuffer());
-  const ralewayBlack = await fetch(
-    new URL('./fonts/Raleway-Black.ttf', SITE_URL)
-  ).then((res) => res.arrayBuffer());
+function getOgAssets() {
+  if (!cachedAssets) {
+    const longCangRegular = fs.readFileSync(
+      path.join(PUBLIC_DIR, 'fonts/LongCang-Regular.ttf')
+    );
+    const ralewayBlack = fs.readFileSync(
+      path.join(PUBLIC_DIR, 'fonts/Raleway-Black.ttf')
+    );
+    const avatarBase64 = fs
+      .readFileSync(path.join(PUBLIC_DIR, 'mariobw-og.jpg'))
+      .toString('base64');
 
-  return new ImageResponse(
+    cachedAssets = {
+      longCangRegular,
+      ralewayBlack,
+      avatarSrc: `data:image/jpeg;base64,${avatarBase64}`,
+    };
+  }
+
+  return cachedAssets;
+}
+
+async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const titleParam = req.query.title;
+  const title = Array.isArray(titleParam) ? titleParam[0] : titleParam;
+  const { longCangRegular, ralewayBlack, avatarSrc } = getOgAssets();
+
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -96,12 +117,8 @@ async function handler(req: NextApiRequest): Promise<ImageResponse> {
             justifyContent: 'center',
           }}
         >
-          <img
-            width={400}
-            height={400}
-            src={`${SITE_URL}/mariobw-og.jpg`}
-            alt='Mario Aguiar'
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img width={400} height={400} src={avatarSrc} alt='Mario Aguiar' />
         </div>
       </div>
     ),
@@ -114,6 +131,15 @@ async function handler(req: NextApiRequest): Promise<ImageResponse> {
       ],
     }
   );
+
+  const buffer = Buffer.from(await image.arrayBuffer());
+
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader(
+    'Cache-Control',
+    'public, max-age=86400, s-maxage=31536000, immutable'
+  );
+  res.status(200).send(buffer);
 }
 
 export default handler;
