@@ -1,5 +1,41 @@
 module.exports = [
   {
+    source: '/es',
+    has: [
+      {
+        type: 'host',
+        value: 'www.marioaguiar.dev',
+      },
+    ],
+    destination: 'https://marioaguiar.dev/',
+    permanent: true,
+    locale: false,
+  },
+  {
+    source: '/es/:path*',
+    has: [
+      {
+        type: 'host',
+        value: 'www.marioaguiar.dev',
+      },
+    ],
+    destination: 'https://marioaguiar.dev/:path*',
+    permanent: true,
+    locale: false,
+  },
+  {
+    source: '/:path*',
+    has: [
+      {
+        type: 'host',
+        value: 'www.marioaguiar.dev',
+      },
+    ],
+    destination: 'https://marioaguiar.dev/:path*',
+    permanent: true,
+    locale: false,
+  },
+  {
     source: '/conferencias',
     destination: '/conferences',
     permanent: true,
